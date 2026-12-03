@@ -1,0 +1,99 @@
+import math
+import numpy as np
+
+def MarvellousEucDistance(p1 , p2):
+    Ans = math.sqrt((p1['X'] - p2['X'])**2 + (p1['Y'] - p2['Y'])**2)
+    return Ans
+
+def MarvellousKNNClassifier():
+    Border = "*="*40
+
+
+    Data = [
+        {'point' : 'A','X' : 1,'Y' : 2,'label' : 'Red'},
+        {'point' : 'B','X' : 2,'Y' : 3,'label' : 'Red'},
+        {'point' : 'C','X' : 3,'Y' : 1,'label' : 'Blue'},
+        {'point' : 'D','X' : 5,'Y' : 6,'label' : 'Blue'}
+
+    ]
+
+    print(Border)
+    print("-------------------------* Marvellous KNN Classifier *--------------------")
+    print(Border)
+
+
+    for i in Data:
+        print(i)
+
+    print(Border)
+
+    new_point = {'X' : 3, 'Y' : 3}
+
+    print("distances of all point : ")
+
+    for d in Data:
+        d['distance'] = MarvellousEucDistance(d,new_point)
+
+
+    for d in Data:
+        print(d)
+
+    print(Border)
+
+    sorted_data = sorted(Data, key= lambda item : item['distance'])
+
+    print("sorted data : ")
+
+    print(Border)
+
+    for d in sorted_data:
+        print(d)
+
+    print(Border)
+
+    k = 3
+
+    nearest = sorted_data[:k]
+
+    print(Border)
+    print("nearestr 3 members are : ")
+    print(Border)
+
+    for d in nearest: 
+        print(d)
+    print(Border)
+
+    # voting
+
+    votes = {}
+
+    for neighbour in nearest:
+        label = neighbour['label']
+        votes[label] = votes.get(label,0) + 1
+
+    print(Border)
+    print("voting result is : ")
+    print(Border)
+
+    for d in votes:
+        print("name  : " ,d, "number of votes : ",votes[d])
+
+    print(Border)
+
+    iMax = 0
+    Name = ""
+
+    for d in votes:
+        if(votes[d] > iMax):
+            iMax = votes[d]
+            Name = d
+
+
+    print("final prediction is : ",Name)
+
+
+def main():
+    MarvellousKNNClassifier()
+
+if __name__ == "__main__":
+    main()
